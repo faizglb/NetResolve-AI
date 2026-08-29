@@ -1,0 +1,83 @@
+NET-018 Network Diagnosis Task
+
+You are diagnosing a network connectivity fault using only the evidence provided below.
+
+CASE ID:
+NET-018
+
+REPORTED SYMPTOM:
+PC-STUDENT cannot reach its VLAN 30 default gateway 10.10.30.1.
+
+HOST CONFIGURATION:
+Host: PC-STUDENT
+IP: 10.10.30.100
+Subnet Mask: 255.255.255.0
+Default Gateway: 10.10.30.1
+Intended VLAN: 30
+
+PRE-FAULT EVIDENCE:
+Device: SW2-USERS
+Interface: GigabitEthernet0/1
+Trunk status: trunking
+Native VLAN: 99
+Allowed VLANs: 10,20,30,40,50,60,99
+
+FAULT EVIDENCE:
+Device: SW2-USERS
+Interface: GigabitEthernet0/1
+Trunk status: trunking
+Native VLAN: 99
+Allowed VLANs: 10,20,40,50,60,99
+Missing VLAN: 30
+
+PEER TRUNK EVIDENCE:
+Device: SW1-DIST
+
+Observed trunks:
+Fa0/24: 10,20,30,40,50,60,99
+Gig0/1: 10,20,30,40,50,60,99
+Gig0/2: 10,20,30,40,50,60,99
+
+Connectivity test:
+Source: PC-STUDENT
+Destination: 10.10.30.1
+Result: FAIL
+Packet loss: 100%
+
+DETERMINISTIC RULE CHECKER RESULT:
+Rule: TRUNK_VLAN_MISSING
+Severity: HIGH
+Expected finding:
+VLAN 30 is missing from the SW2-USERS trunk allowed VLAN list.
+
+TASK:
+1. Identify the most likely root cause.
+2. Explain why the missing VLAN causes the reported connectivity failure.
+3. Identify the affected device and interface.
+4. Provide the minimum configuration change required to restore VLAN 30 across the trunk.
+5. State what should be verified after the change.
+6. Do not invent evidence that is not provided.
+7. Distinguish observed facts from your diagnosis.
+
+OUTPUT FORMAT:
+
+Root Cause:
+<concise root cause>
+
+Evidence:
+<list the evidence supporting the diagnosis>
+
+Impact:
+<explain the connectivity impact>
+
+Affected Interface:
+<device and interface>
+
+Recommended Fix:
+<minimum required configuration change>
+
+Verification:
+<commands/tests that should be performed>
+
+Confidence:
+<High/Medium/Low, with a brief reason>

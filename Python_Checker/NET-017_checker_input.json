@@ -1,0 +1,111 @@
+{
+  "hosts": [
+    {
+      "name": "PC-ADMIN",
+      "ip": "10.10.10.100",
+      "mask": "255.255.255.0",
+      "expected_mask": "255.255.255.0",
+      "gateway": "10.10.10.1"
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "R2-CORE GigabitEthernet0/0",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.10",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.20",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.30",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.40",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.50",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.60",
+      "status": "up",
+      "protocol": "up"
+    },
+    {
+      "name": "R2-CORE GigabitEthernet0/1.99",
+      "status": "up",
+      "protocol": "up"
+    }
+  ],
+  "vlans": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    99
+  ],
+  "required_vlans": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    99
+  ],
+  "routes": [
+    {
+      "destination": "10.10.10.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.10.20.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.10.30.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.10.40.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.10.50.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.10.60.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.10.99.0/24",
+      "next_hop": "connected"
+    },
+    {
+      "destination": "10.255.1.0/30",
+      "next_hop": "connected"
+    }
+  ],
+  "required_routes": [
+    {
+      "destination": "0.0.0.0/0",
+      "next_hop": "10.255.1.1"
+    }
+  ]
+}

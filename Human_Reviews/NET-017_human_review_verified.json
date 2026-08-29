@@ -1,0 +1,16 @@
+{
+  "case_id": "NET-017",
+  "review_decision": "Accepted",
+  "ai_diagnosis_assessment": "The diagnosis was supported by the pre-fix evidence and was validated by restoring the missing default route.",
+  "evidence_supported": true,
+  "confidence_appropriate": true,
+  "osi_layer_correct": true,
+  "next_command_appropriate": true,
+  "fix_steps_appropriate": true,
+  "human_correction": "",
+  "corrected_diagnosis": "R2-CORE was missing its default route toward R1-EDGE at 10.255.1.1.",
+  "review_reason": "The accepted diagnosis identified the missing default route, the route was restored, the default route appeared in R2's routing table, PC-ADMIN regained Internet connectivity, and R1 showed active NAT translations for the tested traffic.",
+  "verification_required": true,
+  "verification_result": "Verified: PC-ADMIN reached 198.51.100.10 with 0% packet loss after the fix. Active NAT translations were observed on R1-EDGE.",
+  "reviewer_id": "HUMAN-REVIEWER"
+}

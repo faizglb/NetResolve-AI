@@ -1,0 +1,54 @@
+{
+  "tool": "NetResolve AI Deterministic Rule Checker",
+  "finding_count": 4,
+  "findings": [
+    {
+      "rule": "DUPLICATE_IP",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "message": "Duplicate IP 10.10.10.100 assigned to: PC-ADMIN, PC-EMPLOYEE",
+      "evidence": {
+        "ip": "10.10.10.100",
+        "hosts": [
+          "PC-ADMIN",
+          "PC-EMPLOYEE"
+        ]
+      }
+    },
+    {
+      "rule": "GATEWAY_MISMATCH",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "message": "PC-ADMIN gateway 10.10.20.1 is outside host network 10.10.10.0/24.",
+      "evidence": {
+        "host": "PC-ADMIN",
+        "ip": "10.10.10.100",
+        "mask": "255.255.255.0",
+        "network": "10.10.10.0/24",
+        "gateway": "10.10.20.1"
+      }
+    },
+    {
+      "rule": "INTERFACE_ADMIN_DOWN",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "message": "R2-CORE Gi0/1.40 is administratively down.",
+      "evidence": {
+        "interface": "R2-CORE Gi0/1.40",
+        "status": "administratively down",
+        "protocol": "down"
+      }
+    },
+    {
+      "rule": "MISSING_ROUTE",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "message": "Required route 0.0.0.0/0 via 10.255.1.1 is missing.",
+      "evidence": {
+        "required_destination": "0.0.0.0/0",
+        "required_next_hop": "10.255.1.1"
+      }
+    }
+  ]
+}
+

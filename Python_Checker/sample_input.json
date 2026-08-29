@@ -1,0 +1,60 @@
+{
+  "hosts": [
+    {
+      "name": "PC-ADMIN",
+      "ip": "10.10.10.100",
+      "mask": "255.255.255.0",
+      "expected_mask": "255.255.255.0",
+      "gateway": "10.10.20.1"
+    },
+    {
+      "name": "PC-EMPLOYEE",
+      "ip": "10.10.10.100",
+      "mask": "255.255.255.0",
+      "expected_mask": "255.255.255.0",
+      "gateway": "10.10.10.1"
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "R2-CORE Gi0/1.40",
+      "status": "administratively down",
+      "protocol": "down"
+    },
+    {
+      "name": "R2-CORE Gi0/1.30",
+      "status": "up",
+      "protocol": "up"
+    }
+  ],
+  "vlans": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    99
+  ],
+  "required_vlans": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    99
+  ],
+  "routes": [
+    {
+      "destination": "10.10.0.0/16",
+      "next_hop": "10.255.1.2"
+    }
+  ],
+  "required_routes": [
+    {
+      "destination": "0.0.0.0/0",
+      "next_hop": "10.255.1.1"
+    }
+  ]
+}

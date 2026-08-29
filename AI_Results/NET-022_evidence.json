@@ -1,0 +1,93 @@
+{
+  "case_id": "NET-022",
+  "reported_symptom": "PC-GUEST can reach internal servers when policy requires guest isolation.",
+  "devices_observed": [
+    "PC-GUEST",
+    "R2-CORE",
+    "R1-EDGE"
+  ],
+  "host_configuration": {
+    "host": "PC-GUEST",
+    "ip": "10.10.40.100",
+    "mask": "255.255.255.0",
+    "default_gateway": "10.10.40.1",
+    "intended_vlan": 40
+  },
+  "pre_fault_evidence": {
+    "device": "R2-CORE",
+    "interface": "GigabitEthernet0/1.40",
+    "acl": "none",
+    "policy_state": "No deny rule existed for VLAN 40 to VLAN 50 traffic."
+  },
+  "fault_evidence": {
+    "device": "R2-CORE",
+    "interface": "GigabitEthernet0/1.40",
+    "acl": "102",
+    "direction": "in",
+    "rules": [
+      {
+        "sequence": 10,
+        "action": "deny",
+        "source": "10.10.40.0",
+        "source_wildcard": "0.0.0.255",
+        "destination": "10.10.50.0",
+        "destination_wildcard": "0.0.0.255"
+      },
+      {
+        "sequence": 20,
+        "action": "permit",
+        "source": "10.10.40.0",
+        "source_wildcard": "0.0.0.255",
+        "destination": "any",
+        "destination_wildcard": "any"
+      }
+    ]
+  },
+  "connectivity_tests": [
+    {
+      "source": "PC-GUEST",
+      "destination": "10.10.40.1",
+      "result": "PASS",
+      "packet_loss": "0%"
+    },
+    {
+      "source": "PC-GUEST",
+      "destination": "10.10.50.30",
+      "result": "BLOCKED",
+      "packet_loss": "100%"
+    }
+  ],
+  "acl_verification": {
+    "device": "R2-CORE",
+    "command": "show ip access-lists",
+    "acl": "102",
+    "observed_rules": [
+      "10 deny ip 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255",
+      "20 permit ip 10.10.40.0 0.0.0.255 any"
+    ]
+  },
+  "rule_checker_target": {
+    "rule": "ACL_POLICY_MISMATCH",
+    "severity": "HIGH",
+    "expected_message": "VLAN 40 traffic to VLAN 50 must be denied while permitted traffic remains allowed."
+  },
+  "deterministic_checker_result": {
+    "finding_count": 0,
+    "findings": []
+  },
+  "observed_facts": [
+    "PC-GUEST uses the 10.10.40.0/24 network and 10.10.40.1 as its default gateway.",
+    "R2-CORE GigabitEthernet0/1.40 is the Layer 3 interface for VLAN 40.",
+    "ACL 102 is applied inbound on GigabitEthernet0/1.40.",
+    "ACL 102 denies traffic from 10.10.40.0/24 to 10.10.50.0/24.",
+    "ACL 102 permits remaining traffic from 10.10.40.0/24.",
+    "PC-GUEST can successfully ping 10.10.40.1.",
+    "PC-GUEST traffic to 10.10.50.30 is blocked.",
+    "The deterministic checker reports zero findings for the corrected configuration."
+  ],
+  "missing_evidence": [
+    "No packet capture is available.",
+    "The original faulty ACL configuration was not captured before the corrective ACL was applied."
+  ],
+  "conflicts": []
+}

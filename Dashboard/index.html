@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetResolve AI | Network Diagnosis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>NetResolve AI</h1>
+        <p>AI-Assisted Network Diagnosis & Verification</p>
+    </div>
+
+    <div class="status">
+        <span class="dot"></span>
+        System Operational
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <h2>Network Diagnosis Dashboard</h2>
+            <p>
+                Evidence-based diagnosis, deterministic rule checking,
+                remediation and human verification.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Cases</span>
+            <strong id="totalCases">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>AI Diagnosed</span>
+            <strong id="aiCases">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Human Reviewed</span>
+            <strong id="reviewedCases">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Verified & Closed</span>
+            <strong id="closedCases">0</strong>
+        </div>
+
+    </section>
+
+
+    <!-- VALIDATED CASES -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Validated Cases</h2>
+                <p>Click a case to inspect the complete diagnosis</p>
+            </div>
+        </div>
+
+        <div class="case-grid" id="caseGrid"></div>
+
+    </section>
+
+
+    <!-- CASE DETAILS -->
+
+    <section class="panel case-details" id="caseDetails">
+
+        <div class="panel-header">
+            <div>
+                <h2 id="detailsTitle">Case Details</h2>
+                <p id="detailsSubtitle">
+                    Select a validated case above
+                </p>
+            </div>
+
+            <span class="badge success" id="detailsStatus">
+                VERIFIED
+            </span>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+                <span>Case ID</span>
+                <strong id="detailCaseId">—</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Severity</span>
+                <strong id="detailSeverity">—</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Rule</span>
+                <strong id="detailRule">—</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Affected Device</span>
+                <strong id="detailDevice">—</strong>
+            </div>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <h3>AI Diagnosis</h3>
+
+            <p id="detailDiagnosis">
+                Select a case to view its diagnosis.
+            </p>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <h3>Evidence</h3>
+
+            <ul id="detailEvidence">
+                <li>Select a case to view supporting evidence.</li>
+            </ul>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <h3>Recommended Fix</h3>
+
+            <div class="command-box">
+                <code id="detailFix">
+                    —
+                </code>
+            </div>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <h3>Verification</h3>
+
+            <ul id="detailVerification">
+                <li>—</li>
+            </ul>
+
+        </div>
+
+
+        <div class="review-box">
+
+            <div>
+                <span>Human Review</span>
+                <strong id="detailReview">ACCEPTED</strong>
+            </div>
+
+            <div>
+                <span>Verification</span>
+                <strong id="detailVerificationStatus">VERIFIED</strong>
+            </div>
+
+            <div>
+                <span>Final Status</span>
+                <strong id="detailFinalStatus">CLOSED</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORKFLOW -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>NetResolve AI Workflow</h2>
+                <p>From network evidence to verified remediation</p>
+            </div>
+        </div>
+
+        <div class="workflow">
+
+            <div class="workflow-step">
+                <div class="number">1</div>
+                <h3>Evidence Collection</h3>
+                <p>
+                    Network configuration, host information,
+                    connectivity tests and Packet Tracer evidence.
+                </p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="workflow-step">
+                <div class="number">2</div>
+                <h3>AI Diagnosis</h3>
+                <p>
+                    AI analyzes the supplied evidence and identifies
+                    the most likely root cause.
+                </p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="workflow-step">
+                <div class="number">3</div>
+                <h3>Deterministic Check</h3>
+                <p>
+                    Python rules independently validate known
+                    network conditions.
+                </p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="workflow-step">
+                <div class="number">4</div>
+                <h3>Remediation</h3>
+                <p>
+                    The minimum configuration change required
+                    to correct the issue is identified.
+                </p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="workflow-step">
+                <div class="number">5</div>
+                <h3>Human Review</h3>
+                <p>
+                    A human reviewer validates the diagnosis,
+                    remediation and verification evidence.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI DIAGNOSIS SUMMARY -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>AI Diagnosis Summary</h2>
+                <p>Observed findings from validated cases</p>
+            </div>
+        </div>
+
+        <div class="diagnosis-list" id="diagnosisList"></div>
+
+    </section>
+
+
+    <!-- RESPONSIBLE AI -->
+
+    <section class="panel responsible">
+
+        <div class="panel-header">
+            <div>
+                <h2>Responsible-AI Controls</h2>
+                <p>Human oversight and evidence-based decision making</p>
+            </div>
+        </div>
+
+        <div class="responsible-grid">
+
+            <div>
+                <h3>Evidence-Based</h3>
+                <p>
+                    Diagnoses are based only on supplied network
+                    evidence.
+                </p>
+            </div>
+
+            <div>
+                <h3>Deterministic Validation</h3>
+                <p>
+                    Python rule checking provides an independent
+                    validation layer.
+                </p>
+            </div>
+
+            <div>
+                <h3>Human Oversight</h3>
+                <p>
+                    Final cases require human review before closure.
+                </p>
+            </div>
+
+            <div>
+                <h3>Audit Trail</h3>
+                <p>
+                    AI results, verification results and review
+                    decisions are stored as project artifacts.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>NetResolve AI • Evidence-Based Network Diagnosis</p>
+    <p>
+        AI Diagnosis → Deterministic Validation → Human Review → Verified
+    </p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

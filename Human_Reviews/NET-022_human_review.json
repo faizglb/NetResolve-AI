@@ -1,0 +1,50 @@
+﻿{
+  "case_id": "NET-022",
+  "review_decision": "ACCEPTED",
+  "reviewer": "HUMAN-REVIEWER",
+  "review_basis": [
+    "The AI diagnosis identifies the missing guest-isolation policy for VLAN 40 to VLAN 50 traffic.",
+    "Evidence shows R2-CORE GigabitEthernet0/1.40 originally had no ACL and no deny rule for VLAN 40 to VLAN 50 traffic.",
+    "ACL 102 was applied inbound on R2-CORE GigabitEthernet0/1.40 with a deny rule for 10.10.40.0/24 to 10.10.50.0/24 followed by a permit rule for remaining VLAN 40 traffic.",
+    "PC-GUEST can successfully reach its VLAN 40 gateway 10.10.40.1.",
+    "PC-GUEST traffic to 10.10.50.30 is blocked after remediation.",
+    "The deterministic checker reports zero findings for the corrected configuration."
+  ],
+  "human_correction": null,
+  "remediation": {
+    "device": "R2-CORE",
+    "interface": "GigabitEthernet0/1.40",
+    "acl": "102",
+    "direction": "in",
+    "command": "access-list 102 deny ip 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255; access-list 102 permit ip 10.10.40.0 0.0.0.255 any; ip access-group 102 in",
+    "result": "Guest-to-server traffic from VLAN 40 to VLAN 50 is denied while remaining VLAN 40 traffic is permitted."
+  },
+  "post_remediation_verification": {
+    "acl_verification": {
+      "result": "PASS",
+      "rules": [
+        "10 deny ip 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255",
+        "20 permit ip 10.10.40.0 0.0.0.255 any"
+      ]
+    },
+    "gateway_connectivity_test": {
+      "source": "PC-GUEST",
+      "destination": "10.10.40.1",
+      "result": "PASS",
+      "packet_loss": "0%"
+    },
+    "guest_to_server_test": {
+      "source": "PC-GUEST",
+      "destination": "10.10.50.30",
+      "result": "BLOCKED",
+      "packet_loss": "100%"
+    },
+    "deterministic_checker": {
+      "result": "PASS",
+      "finding_count": 0,
+      "findings": []
+    }
+  },
+  "verification_status": "VERIFIED",
+  "final_status": "CLOSED"
+}

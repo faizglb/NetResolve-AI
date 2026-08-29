@@ -1,0 +1,20 @@
+{
+  "case_id": "NET-017",
+  "verification_status": "PASSED",
+  "observations": [
+    "R2-CORE show ip route now reports: Gateway of last resort is 10.255.1.1 to network 0.0.0.0.",
+    "R2-CORE routing table now contains S* 0.0.0.0/0 [1/0] via 10.255.1.1.",
+    "R2-CORE ping 10.255.1.1 succeeded at 100 percent on the successful test.",
+    "PC-ADMIN ping 198.51.100.10 succeeded with 4 packets received and 0 percent loss.",
+    "R1-EDGE show ip nat translations shows active ICMP translations from 10.10.10.100 toward 198.51.100.10.",
+    "The original external-connectivity failure is therefore resolved for the tested PC-ADMIN path."
+  ],
+  "additional_observation": "R2-CORE ping 198.51.100.10 itself remained unsuccessful. This is not treated as a failure of the diagnosed PC-ADMIN path because the successful PC-ADMIN test and active NAT translations demonstrate end-to-end connectivity for the intended inside-host workflow.",
+  "verification_commands": [
+    "R2-CORE: show ip route",
+    "R2-CORE: ping 10.255.1.1",
+    "PC-ADMIN: ping 198.51.100.10",
+    "R1-EDGE: show ip nat translations"
+  ],
+  "human_review_required": true
+}

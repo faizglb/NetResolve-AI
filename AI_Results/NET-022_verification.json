@@ -1,0 +1,22 @@
+{
+  "case_id": "NET-022",
+  "verification_status": "PASSED",
+  "observations": [
+    "R2-CORE show ip access-lists confirms ACL 102 contains a deny rule for 10.10.40.0/24 to 10.10.50.0/24.",
+    "R2-CORE show ip access-lists confirms ACL 102 permits remaining traffic from 10.10.40.0/24.",
+    "R2-CORE running configuration confirms ACL 102 is applied inbound on GigabitEthernet0/1.40.",
+    "PC-GUEST ping 10.10.40.1 succeeded with 0 percent packet loss.",
+    "PC-GUEST traffic to 10.10.50.30 was blocked after the corrective ACL was applied.",
+    "The deterministic rule checker reports finding_count 0 and no findings for the corrected configuration."
+  ],
+  "additional_observation": "The available evidence verifies the intended guest-isolation behavior for the tested VLAN 40 to VLAN 50 path. No packet capture is available, and the original faulty ACL configuration was not captured before correction.",
+  "verification_commands": [
+    "R2-CORE: show ip access-lists",
+    "R2-CORE: show running-config",
+    "PC-GUEST: ping 10.10.40.1",
+    "PC-GUEST: ping 10.10.50.30",
+    "NetResolve AI deterministic checker: verify NET-022 corrected configuration"
+  ],
+  "human_review_required": true
+}
+

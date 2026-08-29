@@ -1,0 +1,56 @@
+{
+  "hosts": [
+    {
+      "name": "PC-STUDENT",
+      "ip": "10.10.30.100",
+      "mask": "255.255.255.0",
+      "expected_mask": "255.255.255.0",
+      "gateway": "10.10.30.1"
+    }
+  ],
+  "interfaces": [],
+  "vlans": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    99
+  ],
+  "required_vlans": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    99
+  ],
+  "trunks": [
+    {
+      "device": "SW2-USERS",
+      "interface": "Gig0/1",
+      "allowed_vlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        99
+      ],
+      "required_vlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        99
+      ]
+    }
+  ],
+  "routes": [],
+  "required_routes": []
+}

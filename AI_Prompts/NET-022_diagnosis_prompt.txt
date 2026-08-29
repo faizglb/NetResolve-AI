@@ -1,0 +1,114 @@
+NET-022 Network Diagnosis Task
+
+You are diagnosing a network connectivity fault using only the evidence provided below.
+
+CASE ID:
+NET-022
+
+REPORTED SYMPTOM:
+PC-GUEST can reach internal servers when policy requires guest isolation.
+
+HOST CONFIGURATION:
+Host: PC-GUEST
+IP: 10.10.40.100
+Subnet Mask: 255.255.255.0
+Default Gateway: 10.10.40.1
+Intended VLAN: 40
+
+PRE-FAULT EVIDENCE:
+Device: R2-CORE
+Interface: GigabitEthernet0/1.40
+ACL: none
+Policy state:
+No deny rule existed for VLAN 40 to VLAN 50 traffic.
+
+FAULT EVIDENCE:
+Device: R2-CORE
+Interface: GigabitEthernet0/1.40
+ACL: 102
+Direction: in
+
+ACL 102 rules:
+10 deny ip 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255
+20 permit ip 10.10.40.0 0.0.0.255 any
+
+CONNECTIVITY TESTS:
+
+Test 1:
+Source: PC-GUEST
+Destination: 10.10.40.1
+Result: PASS
+Packet loss: 0%
+
+Test 2:
+Source: PC-GUEST
+Destination: 10.10.50.30
+Result: BLOCKED
+Packet loss: 100%
+
+ACL VERIFICATION:
+Device: R2-CORE
+Command: show ip access-lists
+ACL: 102
+
+Observed rules:
+10 deny ip 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255
+20 permit ip 10.10.40.0 0.0.0.255 any
+
+DETERMINISTIC RULE CHECKER RESULT:
+Rule: ACL_POLICY_MISMATCH
+Severity: HIGH
+Expected finding:
+VLAN 40 traffic to VLAN 50 must be denied while permitted traffic remains allowed.
+
+Deterministic checker result after correction:
+Finding count: 0
+Findings: []
+
+OBSERVED FACTS:
+- PC-GUEST uses the 10.10.40.0/24 network and 10.10.40.1 as its default gateway.
+- R2-CORE GigabitEthernet0/1.40 is the Layer 3 interface for VLAN 40.
+- ACL 102 is applied inbound on GigabitEthernet0/1.40.
+- ACL 102 denies traffic from 10.10.40.0/24 to 10.10.50.0/24.
+- ACL 102 permits remaining traffic from 10.10.40.0/24.
+- PC-GUEST can successfully ping 10.10.40.1.
+- PC-GUEST traffic to 10.10.50.30 is blocked.
+- The deterministic checker reports zero findings for the corrected configuration.
+
+MISSING EVIDENCE:
+- No packet capture is available.
+- The original faulty ACL configuration was not captured before the corrective ACL was applied.
+
+TASK:
+1. Identify the most likely root cause.
+2. Explain how the ACL policy affects VLAN 40 traffic to VLAN 50.
+3. Identify the affected device, interface, ACL, and direction.
+4. Provide the minimum configuration required to enforce the intended guest-to-server isolation policy.
+5. Explain why remaining permitted traffic from VLAN 40 must continue to be allowed.
+6. State what should be verified after the change.
+7. Do not invent evidence that is not provided.
+8. Distinguish observed facts from your diagnosis.
+9. Do not claim that traffic to destinations other than VLAN 50 is blocked unless supported by the evidence.
+
+OUTPUT FORMAT:
+
+Root Cause:
+<concise root cause>
+
+Evidence:
+<list the observed evidence supporting the diagnosis>
+
+Impact:
+<explain the policy impact on VLAN 40 to VLAN 50 traffic>
+
+Affected Interface:
+<device, interface, ACL, and direction>
+
+Recommended Fix:
+<minimum required configuration change>
+
+Verification:
+<commands/tests that should be performed>
+
+Confidence:
+<High/Medium/Low, with a brief reason>

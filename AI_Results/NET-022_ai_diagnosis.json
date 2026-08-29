@@ -1,0 +1,39 @@
+﻿{
+  "case_id": "NET-022",
+  "diagnosis": {
+    "root_cause": "The intended guest-isolation policy was missing for VLAN 40 to VLAN 50 traffic, allowing PC-GUEST to reach internal servers before the corrective ACL was applied.",
+    "evidence": [
+      "PC-GUEST uses IP address 10.10.40.100/24 with default gateway 10.10.40.1 and is intended for VLAN 40.",
+      "Before the fault was corrected, R2-CORE GigabitEthernet0/1.40 had no ACL and no deny rule existed for VLAN 40 to VLAN 50 traffic.",
+      "ACL 102 is applied inbound on R2-CORE GigabitEthernet0/1.40.",
+      "ACL 102 contains a deny rule for traffic from 10.10.40.0/24 to 10.10.50.0/24.",
+      "ACL 102 contains a permit rule allowing remaining traffic from 10.10.40.0/24.",
+      "PC-GUEST can successfully ping its VLAN 40 gateway 10.10.40.1.",
+      "PC-GUEST traffic to 10.10.50.30 is blocked after ACL 102 is applied.",
+      "The deterministic rule checker targets ACL_POLICY_MISMATCH with HIGH severity and reports zero findings after correction."
+    ],
+    "impact": "Without the required deny rule, VLAN 40 guest traffic could reach the VLAN 50 server network, violating the intended guest-isolation policy. The corrected ACL blocks VLAN 40 traffic destined for VLAN 50 while permitting remaining VLAN 40 traffic.",
+    "affected_interface": {
+      "device": "R2-CORE",
+      "interface": "GigabitEthernet0/1.40",
+      "acl": "102",
+      "direction": "in"
+    },
+    "recommended_fix": "Apply an inbound ACL on R2-CORE GigabitEthernet0/1.40 that denies traffic from 10.10.40.0/24 to 10.10.50.0/24 while permitting remaining traffic from 10.10.40.0/24.",
+    "configuration_change": "access-list 102 deny ip 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255; access-list 102 permit ip 10.10.40.0 0.0.0.255 any; interface GigabitEthernet0/1.40; ip access-group 102 in",
+    "verification": [
+      "Run show ip access-lists on R2-CORE and confirm ACL 102 contains the required deny rule followed by the permit rule.",
+      "Run show running-config on R2-CORE and confirm ACL 102 is applied inbound on GigabitEthernet0/1.40.",
+      "From PC-GUEST, ping 10.10.40.1 and confirm successful replies.",
+      "From PC-GUEST, ping 10.10.50.30 and confirm the traffic remains blocked.",
+      "Confirm the deterministic rule checker reports zero findings for the corrected configuration."
+    ],
+    "confidence": {
+      "level": "High",
+      "reason": "The pre-fault state, corrected ACL configuration, connectivity tests, ACL verification, and deterministic checker result consistently support the guest-isolation policy diagnosis."
+    }
+  },
+  "diagnosis_method": "Evidence-based AI diagnosis supported by deterministic rule checking",
+  "human_review_status": "PENDING",
+  "verification_status": "PENDING"
+}

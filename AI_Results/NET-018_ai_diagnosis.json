@@ -1,0 +1,34 @@
+{
+  "case_id": "NET-018",
+  "diagnosis": {
+    "root_cause": "VLAN 30 is missing from the allowed VLAN list on the SW2-USERS GigabitEthernet0/1 trunk.",
+    "evidence": [
+      "PC-STUDENT is configured with IP address 10.10.30.100/24 and default gateway 10.10.30.1.",
+      "VLAN 30 exists and is active on SW2-USERS.",
+      "Before the fault, SW2-USERS GigabitEthernet0/1 allowed VLAN 30.",
+      "After the fault was introduced, SW2-USERS GigabitEthernet0/1 allowed VLANs 10,20,40,50,60,99 and excluded VLAN 30.",
+      "PC-STUDENT cannot reach 10.10.30.1 and shows 100% packet loss.",
+      "SW1-DIST observed trunks still allow VLAN 30.",
+      "The deterministic rule checker independently reported TRUNK_VLAN_MISSING with HIGH severity."
+    ],
+    "impact": "VLAN 30 traffic from PC-STUDENT cannot cross the SW2-USERS trunk toward SW1-DIST, preventing PC-STUDENT from reaching its VLAN 30 default gateway.",
+    "affected_interface": {
+      "device": "SW2-USERS",
+      "interface": "GigabitEthernet0/1"
+    },
+    "recommended_fix": "Add VLAN 30 to the allowed VLAN list on SW2-USERS GigabitEthernet0/1 without removing the other required VLANs.",
+    "configuration_change": "switchport trunk allowed vlan add 30",
+    "verification": [
+      "Run show interfaces trunk on SW2-USERS and confirm VLAN 30 is allowed on GigabitEthernet0/1.",
+      "From PC-STUDENT, ping 10.10.30.1 and confirm successful replies.",
+      "Verify that other required VLANs remain allowed on the trunk."
+    ],
+    "confidence": {
+      "level": "High",
+      "reason": "The observed trunk configuration, host addressing, connectivity failure, and deterministic checker finding all consistently support the same root cause."
+    }
+  },
+  "diagnosis_method": "Evidence-based AI diagnosis supported by deterministic rule checking",
+  "human_review_status": "PENDING",
+  "verification_status": "PENDING"
+}

@@ -1,0 +1,104 @@
+{
+  "case_id": "NET-018",
+  "reported_symptom": "PC-STUDENT cannot reach its VLAN 30 default gateway 10.10.30.1.",
+  "devices_observed": [
+    "PC-STUDENT",
+    "SW2-USERS",
+    "SW1-DIST"
+  ],
+  "host_configuration": {
+    "host": "PC-STUDENT",
+    "ip": "10.10.30.100",
+    "mask": "255.255.255.0",
+    "default_gateway": "10.10.30.1",
+    "intended_vlan": 30
+  },
+  "pre_fault_evidence": {
+    "device": "SW2-USERS",
+    "interface": "GigabitEthernet0/1",
+    "trunk_status": "trunking",
+    "native_vlan": 99,
+    "vlans_allowed": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      99
+    ]
+  },
+  "fault_evidence": {
+    "device": "SW2-USERS",
+    "interface": "GigabitEthernet0/1",
+    "trunk_status": "trunking",
+    "native_vlan": 99,
+    "vlans_allowed": [
+      10,
+      20,
+      40,
+      50,
+      60,
+      99
+    ],
+    "missing_vlan": 30
+  },
+  "peer_trunk_evidence": {
+    "device": "SW1-DIST",
+    "observed_trunks": {
+      "Fa0/24": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        99
+      ],
+      "Gig0/1": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        99
+      ],
+      "Gig0/2": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        99
+      ]
+    },
+    "note": "SW1-DIST still permits VLAN 30 on its observed trunks; this is consistent with the fault being introduced on SW2-USERS."
+  },
+  "connectivity_tests": [
+    {
+      "source": "PC-STUDENT",
+      "destination": "10.10.30.1",
+      "result": "FAIL",
+      "packet_loss": "100%"
+    }
+  ],
+  "rule_checker_target": {
+    "rule": "TRUNK_VLAN_MISSING",
+    "severity": "HIGH",
+    "expected_message": "VLAN 30 is missing from the SW2-USERS trunk allowed VLAN list."
+  },
+  "observed_facts": [
+    "PC-STUDENT has an address in the 10.10.30.0/24 network and uses 10.10.30.1 as its gateway.",
+    "Before the fault, SW2-USERS GigabitEthernet0/1 allowed VLAN 30.",
+    "After the intentional fault, SW2-USERS GigabitEthernet0/1 allows VLANs 10,20,40,50,60,99 and no longer allows VLAN 30.",
+    "PC-STUDENT receives 100% packet loss when pinging 10.10.30.1.",
+    "SW1-DIST observed trunks still allow VLAN 30."
+  ],
+  "missing_evidence": [
+    "The exact physical/logical peer interface mapping for SW2-USERS GigabitEthernet0/1 to SW1-DIST was not captured in these screenshots.",
+    "No packet capture is available."
+  ],
+  "conflicts": []
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "NET-017",
+  "root_cause": "R2-CORE is missing its default route toward R1-EDGE at 10.255.1.1, so traffic destined for external networks has no gateway of last resort.",
+  "confidence": 0.98,
+  "osi_layer": "Layer 3",
+  "evidence": [
+    "R2-CORE show ip route reports: Gateway of last resort is not set.",
+    "The supplied R2 routing table contains connected internal networks and the 10.255.1.0/30 transit network, but no 0.0.0.0/0 route.",
+    "R2-CORE GigabitEthernet0/0 is 10.255.1.2 and is up/up.",
+    "PC-ADMIN can ping its gateway 10.10.10.1 successfully.",
+    "PC-ADMIN cannot ping 198.51.100.10 and receives Destination host unreachable from 10.10.10.1.",
+    "The deterministic rule checker reports MISSING_ROUTE for 0.0.0.0/0 via 10.255.1.1."
+  ],
+  "missing_evidence": [
+    "A fresh R1-EDGE show ip route output was not included in this evidence package.",
+    "A fresh end-to-end ping from R2-CORE to 198.51.100.10 was not included in this evidence package."
+  ],
+  "next_command": "show ip route",
+  "why_next_command": "It directly verifies whether the required default route 0.0.0.0/0 via 10.255.1.1 is present before applying a configuration change.",
+  "fix_steps": [
+    "On R2-CORE, enter privileged EXEC mode and configuration mode.",
+    "Configure: ip route 0.0.0.0 0.0.0.0 10.255.1.1",
+    "Exit configuration mode.",
+    "Save the verified configuration to startup-config after successful testing."
+  ],
+  "verification_steps": [
+    "Run show ip route and confirm a default route such as S* 0.0.0.0/0 via 10.255.1.1 is present.",
+    "From R2-CORE, ping 10.255.1.1.",
+    "From PC-ADMIN, ping 198.51.100.10 and confirm successful replies.",
+    "Confirm the Internet/NAT test succeeds from the intended internal hosts."
+  ],
+  "human_review_required": true
+}

@@ -1,0 +1,86 @@
+{
+  "case_id": "NET-017",
+  "reported_symptom": "PC-ADMIN cannot reach 198.51.100.10.",
+  "devices_observed": [
+    "R2-CORE",
+    "PC-ADMIN"
+  ],
+  "interfaces_observed": [
+    "R2-CORE GigabitEthernet0/0 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.10 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.20 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.30 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.40 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.50 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.60 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.99 \u2014 up/up"
+  ],
+  "ip_addresses": [
+    "R2-CORE GigabitEthernet0/0 \u2014 10.255.1.2",
+    "R2-CORE GigabitEthernet0/1.10 \u2014 10.10.10.1",
+    "R2-CORE GigabitEthernet0/1.20 \u2014 10.10.20.1",
+    "R2-CORE GigabitEthernet0/1.30 \u2014 10.10.30.1",
+    "R2-CORE GigabitEthernet0/1.40 \u2014 10.10.40.1",
+    "R2-CORE GigabitEthernet0/1.50 \u2014 10.10.50.1",
+    "R2-CORE GigabitEthernet0/1.60 \u2014 10.10.60.1",
+    "R2-CORE GigabitEthernet0/1.99 \u2014 10.10.99.1"
+  ],
+  "vlans_observed": [
+    "VLAN 10",
+    "VLAN 20",
+    "VLAN 30",
+    "VLAN 40",
+    "VLAN 50",
+    "VLAN 60",
+    "VLAN 99"
+  ],
+  "routes_observed": [
+    "10.10.10.0/24 \u2014 directly connected via GigabitEthernet0/1.10",
+    "10.10.20.0/24 \u2014 directly connected via GigabitEthernet0/1.20",
+    "10.10.30.0/24 \u2014 directly connected via GigabitEthernet0/1.30",
+    "10.10.40.0/24 \u2014 directly connected via GigabitEthernet0/1.40",
+    "10.10.50.0/24 \u2014 directly connected via GigabitEthernet0/1.50",
+    "10.10.60.0/24 \u2014 directly connected via GigabitEthernet0/1.60",
+    "10.10.99.0/24 \u2014 directly connected via GigabitEthernet0/1.99",
+    "10.255.1.0/30 \u2014 directly connected via GigabitEthernet0/0"
+  ],
+  "acl_findings": [],
+  "nat_findings": [],
+  "dhcp_findings": [],
+  "dns_findings": [],
+  "wireless_findings": [],
+  "interface_states": [
+    "R2-CORE GigabitEthernet0/0 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.10 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.20 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.30 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.40 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.50 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.60 \u2014 up/up",
+    "R2-CORE GigabitEthernet0/1.99 \u2014 up/up"
+  ],
+  "rule_checker_findings": [
+    {
+      "rule": "MISSING_ROUTE",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "message": "Required route 0.0.0.0/0 via 10.255.1.1 is missing."
+    }
+  ],
+  "observed_facts": [
+    "R2-CORE reports: Gateway of last resort is not set.",
+    "The routing table contains the internal 10.10.x.0/24 connected networks.",
+    "The routing table contains the 10.255.1.0/30 transit network.",
+    "No 0.0.0.0/0 default route is present in the supplied R2 routing table.",
+    "R2-CORE GigabitEthernet0/0 is up/up with address 10.255.1.2.",
+    "PC-ADMIN can ping 10.10.10.1 successfully.",
+    "PC-ADMIN cannot ping 198.51.100.10; it receives Destination host unreachable from 10.10.10.1.",
+    "The deterministic checker reports a missing default route via 10.255.1.1."
+  ],
+  "missing_evidence": [
+    "A fresh R1-EDGE show ip route output was not included in this evidence package.",
+    "A fresh R1-EDGE-to-R3-ISP transit ping was not included in this evidence package.",
+    "A fresh PC-ADMIN ipconfig output was not included in this evidence package."
+  ],
+  "conflicts": []
+}

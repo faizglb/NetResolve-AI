@@ -1,0 +1,17 @@
+{
+  "tool": "NetResolve AI Deterministic Rule Checker",
+  "finding_count": 1,
+  "findings": [
+    {
+      "rule": "MISSING_ROUTE",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "message": "Required route 0.0.0.0/0 via 10.255.1.1 is missing.",
+      "evidence": {
+        "required_destination": "0.0.0.0/0",
+        "required_next_hop": "10.255.1.1"
+      }
+    }
+  ]
+}
+
